@@ -24,6 +24,30 @@
           "value": "有界除数表给出有限判定法，用来确定任给的非空整数多重集在所有整数平移下的最小归约值是否均为零，涵盖重复值与负数。"
         }
       },
+      "review": {
+        "boundary_cases": "The nonempty premise gives meaning to the minimum. A lone entry permits zero moves and may remain negative. Repeated entries can be chosen only when their multiplicities allow it. The cutoff covers height zero, and the table includes its bounds.",
+        "correspondence": {
+          "conclusion": "The universal zero minimum is equivalent to even cardinality together with membership of the whole normalized multiset at the zero entry of the final table level.",
+          "correspondence": "The square difference move and least singleton value follow Section Zero. The universal shift condition follows Open Problem Zero. The right side is precisely the arithmetic equivalence in the fixed Trureturing declaration.",
+          "definitions": "Each move consumes two occurrences and inserts the absolute difference of their squares. The minimum is taken among singleton outputs of finite reductions. The cutoff and table are explicitly defined for the arithmetic test.",
+          "hypotheses": "The multiset is nonempty and has signed integer entries with multiplicity. The shifts range over all signed integers.",
+          "reviewer": "site-review-RFwn4pzMu78wrcI3Wy4SQZe-F3WUzm122_pgfMU96y0",
+          "scope": "The target supplies a classification for all nonempty integer multisets. Open Problem One separately asks for the outcome on the family of intervals of length thirty-six.",
+          "source_statement": "Section Four, Open Problem Zero, asks for necessary and sufficient conditions on an integer multiset for the minimum of every integer translate to equal zero. Section Zero defines the minimum for nonempty inputs."
+        },
+        "dependencies": "The target imports Mathlib and uses its multiset operations and reflexive transitive closure. The reference solution imports the fixed Trureturing module and uses its arithmetic biconditional.",
+        "domains": "Multisets, shifts, attained values and divisor factors use signed integers. Cardinality and table levels use natural numbers. The finite support is used for extrema while all occurrence counts remain on the multiset.",
+        "evidence": {
+          "audit_sha256": "95d486b8d3e5e7847058de8313ac8ef6b321265321e42c967d184c52a634f80a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "852a51618e8cbfee5ad6a255c6872161118652b82ffce2d17fefc4ee17204b1d"
+        },
+        "nonvacuity": "A singleton fails the universal property because some shift leaves a nonzero singleton. A multiset of two equal integers always reduces to zero in one step, so the classification has positive as well as negative instances.",
+        "preparer": "site-publication-c50ee043ce34aa0c490e90737aac9cbc091f9363",
+        "reviewer": "site-review-RFwn4pzMu78wrcI3Wy4SQZe-F3WUzm122_pgfMU96y0",
+        "source_sha256": "491addf390930de7e17b9f07fa5c8469890449a140836fd44d00bf5fd895c640",
+        "target_digest": "57b7ec56de2788108fdecb35838a99c5c028e7eb117a275eda523a864606f049"
+      },
       "source": {
         "authors": [
           "Dean Hickerson",
@@ -35,7 +59,7 @@
         "revision": "c50ee043ce34aa0c490e90737aac9cbc091f9363",
         "sha256": "491addf390930de7e17b9f07fa5c8469890449a140836fd44d00bf5fd895c640"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "57b7ec56de2788108fdecb35838a99c5c028e7eb117a275eda523a864606f049"
     }
   }
