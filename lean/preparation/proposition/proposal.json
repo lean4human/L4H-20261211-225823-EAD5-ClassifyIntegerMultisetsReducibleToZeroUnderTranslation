@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Find necessary and sufficient conditions on a nonempty multiset of integers $A=\\{a_1,\\ldots,a_k\\}$ so that",
+      "id": "nonempty_integer_multisets",
+      "lean_fragment": "  ∀ (A : Multiset ℤ) (hA : A ≠ 0),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A move removes two occurrences of values $a,b\\in\\mathbb Z$ and inserts one occurrence of $\\lvert a^2-b^2\\rvert$. Equal values may be chosen when both occurrences are present. For a nonempty multiset $S$, let $r(S)$ be the least integer $q$ for which a finite sequence of moves takes $S$ to $\\{q\\}$. The sequence may be empty, so a singleton keeps its signed value. Cardinalities and translations count all occurrences.",
+      "id": "square_difference_move",
+      "lean_fragment": "  let step : Multiset ℤ → Multiset ℤ → Prop :=\n    fun S U =>\n      ∃ (a b : ℤ) (rest : Multiset ℤ),\n        S = (a ::ₘ b ::ₘ rest) ∧ U = (|a ^ 2 - b ^ 2| ::ₘ rest)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Find necessary and sufficient conditions on a nonempty multiset of integers $A=\\{a_1,\\ldots,a_k\\}$ so that\n$$\nr(\\{n+a_1,\\ldots,n+a_k\\})=0\\qquad\\text{for every }n\\in\\mathbb Z.\n$$",
+      "id": "minimum_for_every_translation",
+      "lean_fragment": "    (∀ n : ℤ, IsLeast {q : ℤ | Relation.ReflTransGen step (A.map (fun a => n + a)) {q}} 0) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $k=|A|$, $B=\\{a-\\min A:a\\in A\\}$ with multiplicity, $D=\\max A-\\min A$, and $H=\\lfloor k/2\\rfloor$. Set\n$$\nT=1+\\bigl(2(D+1)\\bigr)^{2^{\\max(H-1,0)}},\\qquad U_j=(T+D)^{2^j}\\quad(j\\ge 0).\n$$",
+      "id": "normalization_and_bounds",
+      "lean_fragment": "    let amin := A.toFinset.min' (by simpa using hA)\n    let amax := A.toFinset.max' (by simpa using hA)\n    let B := A.map (fun a => -amin + a)\n    let D := amax - amin\n    let H := A.card / 2\n    let T : ℤ := 1 + (2 * (D + 1)) ^ (2 ^ (H - 1))\n    let bound : ℕ → ℤ := fun j => (T + D) ^ (2 ^ j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At level $j$, each entry $E_j(q)$ contains only submultisets of $B$. Entries outside $0\\le q\\le U_j$ are empty. At level zero, place $\\{b\\}$ in $E_0(T+b)$ for every $b\\in B$, with no other entries.",
+      "id": "table_domain_and_initial_level",
+      "lean_fragment": "    let table : ℕ → ℤ → Multiset ℤ → Prop :=\n      Nat.rec (motive := fun _ => ℤ → Multiset ℤ → Prop)\n        (fun q m =>\n          m ≤ B ∧ 0 ≤ q ∧ q ≤ bound 0 ∧\n            ∃ b : ℤ, m = {b} ∧ q = T + b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $0\\le q\\le U_{j+1}$, retain the members of $E_j(q)$ in $E_{j+1}(q)$. Add the following multiset sums whenever their multiplicities are bounded by those of $B$.",
+      "id": "retained_entries_and_capacity",
+      "lean_fragment": "        (fun j prev q m =>\n          m ≤ B ∧ 0 ≤ q ∧ q ≤ bound (j + 1) ∧\n            (prev q m ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For $q=0$, add $M_1\\uplus M_2$ for $M_1,M_2\\in E_j(u)$ and any integer $u$ with $0\\le u\\le U_j$.",
+      "id": "zero_entry_split",
+      "lean_fragment": "              (q = 0 ∧ ∃ u : ℤ, 0 ≤ u ∧ u ≤ bound j ∧\n                ∃ m₁ m₂, m₁ + m₂ = m ∧ prev u m₁ ∧ prev u m₂) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For $q>0$, take all integer pairs $1\\le d\\le e\\le q$ with $de=q$ and $d\\equiv e\\pmod 2$. Add $M_1\\uplus M_2$ when $M_1\\in E_j((e+d)/2)$ and $M_2\\in E_j((e-d)/2)$.",
+      "id": "positive_entry_divisors",
+      "lean_fragment": "              (0 < q ∧ ∃ d e : ℤ, 1 ≤ d ∧ d ≤ e ∧ e ≤ q ∧ d * e = q ∧ d % 2 = e % 2 ∧\n                ∃ m₁ m₂, m₁ + m₂ = m ∧\n                  prev ((e + d) / 2) m₁ ∧ prev ((e - d) / 2) m₂)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the following finite arithmetic criterion. For every such $A$, this equality holds for every integer shift if and only if $k$ is even and $B\\in E_H(0)$, where $B$, $H$ and $E_H(0)$ are defined in the assumptions.",
+      "id": "necessary_and_sufficient_criterion",
+      "lean_fragment": "    (∀ n : ℤ, IsLeast {q : ℤ | Relation.ReflTransGen step (A.map (fun a => n + a)) {q}} 0) ↔\n      Even A.card ∧ table H 0 B",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c50ee043ce34aa0c490e90737aac9cbc091f9363",
+  "reading": {
+    "en": {
+      "contribution": "The finite arithmetic criterion tests whether an input has even cardinality and whether the final zero entry of a bounded divisor table contains the entire normalized multiset.",
+      "credit": "Dean Hickerson and Michael Kleber posed Open Problem Zero in their 1999 article. They gave necessary congruence conditions and an identity criterion using the finite family of reduction polynomials. Their introduction credits Richard K. Guy with the earlier question about the minimum for a given multiset. Trureturing supplies the finite divisor table criterion formalized here.",
+      "motivation": "Different choices of pairs can lead to different final values. Hickerson and Kleber ask which nonempty integer multisets have zero as their smallest attainable value under every integer translation.",
+      "statement": "Find necessary and sufficient conditions on a nonempty multiset of integers $A=\\{a_1,\\ldots,a_k\\}$ so that\n$$\nr(\\{n+a_1,\\ldots,n+a_k\\})=0\\qquad\\text{for every }n\\in\\mathbb Z.\n$$\n\nProve the following finite arithmetic criterion. For every such $A$, this equality holds for every integer shift if and only if $k$ is even and $B\\in E_H(0)$, where $B$, $H$ and $E_H(0)$ are defined in the assumptions.",
+      "title": "Which Integer Multisets Reduce to Zero Under Every Translation?"
+    },
+    "zh": {
+      "contribution": "这个有限算术判据检查输入的基数是否为偶数，以及有界除数表最后一层的零项是否包含整个归一化多重集。",
+      "credit": "迪恩·希克森和迈克尔·克莱伯在一九九九年的论文中提出开放问题零，给出必要的同余条件，并指出可以用有限族归约多项式中是否有恒等零多项式来刻画原性质。他们在引言中将给定多重集的最小终值问题归功于理查德·盖伊。这里的有限除数表判据由 Trureturing 给出。",
+      "motivation": "不同的取对顺序可能产生不同的终值。希克森和克莱伯问，哪些非空整数多重集在每个整数平移下的最小可达终值都为零。",
+      "statement": "设 $A=\\{a_1,\\ldots,a_k\\}$ 是一个非空整数多重集。求使下式对每个有符号整数平移量 $n$ 都成立的充要条件。\n$$\nr(\\{n+a_1,\\ldots,n+a_k\\})=0\\qquad(n\\in\\mathbb Z).\n$$\n\n证明以下有限算术判据。对每个这样的 $A$，上式对所有整数平移量都成立，当且仅当 $k$ 为偶数且 $B\\in E_H(0)$。其中 $B$、$H$ 和 $E_H(0)$ 由题设定义。",
+      "title": "哪些整数多重集在每次平移后都能归约为零？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-225823-EAD5-ClassifyIntegerMultisetsReducibleToZeroUnderTranslation",
+  "review_scope": {
+    "boundary_cases": "The nonempty premise gives meaning to the minimum. A lone entry permits zero moves and may remain negative. Repeated entries can be chosen only when their multiplicities allow it. The cutoff covers height zero, and the table includes its bounds.",
+    "correspondence": {
+      "conclusion": "The universal zero minimum is equivalent to even cardinality together with membership of the whole normalized multiset at the zero entry of the final table level.",
+      "correspondence": "The square difference move and least singleton value follow Section Zero. The universal shift condition follows Open Problem Zero. The right side is precisely the arithmetic equivalence in the fixed Trureturing declaration.",
+      "definitions": "Each move consumes two occurrences and inserts the absolute difference of their squares. The minimum is taken among singleton outputs of finite reductions. The cutoff and table are explicitly defined for the arithmetic test.",
+      "hypotheses": "The multiset is nonempty and has signed integer entries with multiplicity. The shifts range over all signed integers.",
+      "reviewer": "site-review-RFwn4pzMu78wrcI3Wy4SQZe-F3WUzm122_pgfMU96y0",
+      "scope": "The target supplies a classification for all nonempty integer multisets. Open Problem One separately asks for the outcome on the family of intervals of length thirty-six.",
+      "source_statement": "Section Four, Open Problem Zero, asks for necessary and sufficient conditions on an integer multiset for the minimum of every integer translate to equal zero. Section Zero defines the minimum for nonempty inputs."
+    },
+    "dependencies": "The target imports Mathlib and uses its multiset operations and reflexive transitive closure. The reference solution imports the fixed Trureturing module and uses its arithmetic biconditional.",
+    "domains": "Multisets, shifts, attained values and divisor factors use signed integers. Cardinality and table levels use natural numbers. The finite support is used for extrema while all occurrence counts remain on the multiset.",
+    "nonvacuity": "A singleton fails the universal property because some shift leaves a nonzero singleton. A multiset of two equal integers always reduces to zero in one step, so the classification has positive as well as negative instances.",
+    "preparer": "site-publication-c50ee043ce34aa0c490e90737aac9cbc091f9363",
+    "reviewer": "site-review-RFwn4pzMu78wrcI3Wy4SQZe-F3WUzm122_pgfMU96y0",
+    "source_sha256": "491addf390930de7e17b9f07fa5c8469890449a140836fd44d00bf5fd895c640",
+    "target_digest": "57b7ec56de2788108fdecb35838a99c5c028e7eb117a275eda523a864606f049"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dean Hickerson",
+      "Michael Kleber"
+    ],
+    "locator": "Open Problem Zero in Section Four, Translation invariant reductions. Section Zero, Introduction, defines the move and the minimum.",
+    "path": "README.md",
+    "prior_credit": "Hickerson and Kleber posed the universal translation question. They obtained necessary congruence conditions and observed that an identically zero polynomial from the finite family of reductions characterizes universal success. Their introduction attributes the minimum for a given multiset to Richard K. Guy.",
+    "revision": "c50ee043ce34aa0c490e90737aac9cbc091f9363",
+    "sha256": "491addf390930de7e17b9f07fa5c8469890449a140836fd44d00bf5fd895c640"
+  },
+  "source_digest": "491addf390930de7e17b9f07fa5c8469890449a140836fd44d00bf5fd895c640",
+  "sources": {
+    "README.md": {
+      "sha256": "491addf390930de7e17b9f07fa5c8469890449a140836fd44d00bf5fd895c640"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let step : Multiset ℤ → Multiset ℤ → Prop :=\n    fun S U =>\n      ∃ (a b : ℤ) (rest : Multiset ℤ),\n        S = (a ::ₘ b ::ₘ rest) ∧ U = (|a ^ 2 - b ^ 2| ::ₘ rest)\n  ∀ (A : Multiset ℤ) (hA : A ≠ 0),\n    let amin := A.toFinset.min' (by simpa using hA)\n    let amax := A.toFinset.max' (by simpa using hA)\n    let B := A.map (fun a => -amin + a)\n    let D := amax - amin\n    let H := A.card / 2\n    let T : ℤ := 1 + (2 * (D + 1)) ^ (2 ^ (H - 1))\n    let bound : ℕ → ℤ := fun j => (T + D) ^ (2 ^ j)\n    let table : ℕ → ℤ → Multiset ℤ → Prop :=\n      Nat.rec (motive := fun _ => ℤ → Multiset ℤ → Prop)\n        (fun q m =>\n          m ≤ B ∧ 0 ≤ q ∧ q ≤ bound 0 ∧\n            ∃ b : ℤ, m = {b} ∧ q = T + b)\n        (fun j prev q m =>\n          m ≤ B ∧ 0 ≤ q ∧ q ≤ bound (j + 1) ∧\n            (prev q m ∨\n              (q = 0 ∧ ∃ u : ℤ, 0 ≤ u ∧ u ≤ bound j ∧\n                ∃ m₁ m₂, m₁ + m₂ = m ∧ prev u m₁ ∧ prev u m₂) ∨\n              (0 < q ∧ ∃ d e : ℤ, 1 ≤ d ∧ d ≤ e ∧ e ≤ q ∧ d * e = q ∧ d % 2 = e % 2 ∧\n                ∃ m₁ m₂, m₁ + m₂ = m ∧\n                  prev ((e + d) / 2) m₁ ∧ prev ((e - d) / 2) m₂)))\n    (∀ n : ℤ, IsLeast {q : ℤ | Relation.ReflTransGen step (A.map (fun a => n + a)) {q}} 0) ↔\n      Even A.card ∧ table H 0 B\n",
+    "state": "preparing",
+    "target_digest": "57b7ec56de2788108fdecb35838a99c5c028e7eb117a275eda523a864606f049"
+  },
+  "target_id": "proposition"
+}

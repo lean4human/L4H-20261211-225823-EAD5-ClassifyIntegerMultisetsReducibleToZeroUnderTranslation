@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Negative entries, repeated values and singleton inputs are included in the domain.",
+      "clause": "nonempty_integer_multisets",
+      "conclusion": "The two implications are asserted for each nonempty input individually.",
+      "definitions": "The zero multiset is the empty multiset, and repeated entries of the same integer retain their multiplicities.",
+      "dependencies": "The nonemptiness proof supplies nonempty support for the minimum and maximum used in the criterion.",
+      "hypotheses": "The sole input restriction is nonemptiness, as required for the minimum in Section Zero.",
+      "nonvacuity": "Every integer supplies a singleton, and every doubled integer supplies a multiset of even cardinality.",
+      "quantifiers": "The outer universal quantifier ranges over every finite multiset of signed integers.",
+      "scope_and_credit": "The domain follows Hickerson and Kleber in Section Zero and Open Problem Zero of Section Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal signed values may be selected if both copies are present. Their replacement value is zero.",
+      "clause": "square_difference_move",
+      "conclusion": "The output equality replaces the two entries by their absolute square difference and preserves every residual occurrence.",
+      "definitions": "Two multiset insertions encode the two removed occurrences, and one insertion encodes the nonnegative absolute square difference.",
+      "dependencies": "The absolute value and squares are integer operations, and the relation acts on multiset occurrences.",
+      "hypotheses": "The input equality ensures that both selected occurrences are present with their required multiplicities.",
+      "nonvacuity": "A multiset containing two copies of any integer admits the step with empty residual multiset.",
+      "quantifiers": "The step existentially selects two integer entries and a residual multiset.",
+      "scope_and_credit": "The operation is Hickerson and Kleber’s definition in Section Zero, lines 84 through 93.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a singleton the zero-step reduction retains its signed value. Longer inputs have a nonnegative last operation.",
+      "clause": "minimum_for_every_translation",
+      "conclusion": "The least attainable singleton is zero for each translation, which is the property being classified.",
+      "definitions": "The reflexive transitive closure gives finite reductions, and IsLeast requires zero to be attainable and to bound all attainable singleton values from below.",
+      "dependencies": "The attainable set uses integer-valued singletons and the relation built from the exact square difference move.",
+      "hypotheses": "The translation adds the same integer to every occurrence of the given nonempty multiset.",
+      "nonvacuity": "For a doubled integer the two translated values remain equal, so the singleton zero is attained for every translation.",
+      "quantifiers": "A single input multiset is fixed while the left side quantifies over every signed integer translation.",
+      "scope_and_credit": "The minimum is defined by the authors in Section Zero. The universal translation condition is their Open Problem Zero in Section Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For height zero natural-number subtraction truncates at zero, exactly as the maximum with zero does in the displayed exponent.",
+      "clause": "normalization_and_bounds",
+      "conclusion": "The displayed cutoff and level bound use the same bases and nested powers as the integer expressions in Lean.",
+      "definitions": "The normalized multiset subtracts the minimum from every occurrence. The diameter is the maximum minus the minimum. The height bound is the floor of half the cardinality.",
+      "dependencies": "The finite support is used to compute the two extrema. The map and the cardinality are still taken on the multiset.",
+      "hypotheses": "The minimum and maximum exist because the input is nonempty, and every normalized offset lies between zero and the diameter.",
+      "nonvacuity": "A repeated common value gives diameter zero and a positive cutoff, so the definitions also cover the smallest possible diameter.",
+      "quantifiers": "The normalization and cutoff are determined for each admissible input, and the value bound is defined at each natural-number level.",
+      "scope_and_credit": "The normalization and cutoff are from the fixed Trureturing criterion for Hickerson and Kleber’s classification question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There are no entries outside the interval. A repeated offset still supplies a singleton using one copy.",
+      "clause": "table_domain_and_initial_level",
+      "conclusion": "The base clause admits exactly the singletons of available offsets at their specified values.",
+      "definitions": "At level zero, the singleton of an offset occupies the entry whose value is the cutoff plus that offset.",
+      "dependencies": "The capacity check on a singleton is equivalent to the offset being present. Its index is inside the bound since every offset lies between zero and the diameter.",
+      "hypotheses": "Membership always requires a submultiset of the normalized input and a value between zero and the bound for the level.",
+      "nonvacuity": "An available smallest offset of zero supplies a singleton in the entry indexed by the cutoff.",
+      "quantifiers": "The recursive predicate takes a natural level, an integer value and an integer multiset. The base case considers each normalized offset.",
+      "scope_and_credit": "The finite table base case comes from the fixed Trureturing declaration, and the original paper supplies the reduction problem it answers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoints of the admissible value interval are included. A predecessor with an out-of-range value supplies no member.",
+      "clause": "retained_entries_and_capacity",
+      "conclusion": "Previous members are retained and every new member must satisfy one of the two stated constructions.",
+      "definitions": "The first disjunct copies a previous entry at the same value. Both addition rules are under the same capacity and value tests.",
+      "dependencies": "The previous predicate is the recursive argument to the successor of natural-number recursion.",
+      "hypotheses": "The successor index is bounded by the successor value bound, and the candidate uses at most the multiplicity of every normalized offset.",
+      "nonvacuity": "Base singletons remain inside the value bounds at later levels because the base is at least one and the bound is nondecreasing.",
+      "quantifiers": "For every preceding level, the successor clause considers all integer values and all candidate submultisets.",
+      "scope_and_credit": "The carry rule and global guards match the fixed upstream divisor table, with the paper supplying the original square difference problem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the two multisets are equal, the sum uses twice their multiplicities. The common predecessor value may equal zero.",
+      "clause": "zero_entry_split",
+      "conclusion": "Every such pair supplies a member of the zero entry, and the disjunct represents exactly this construction.",
+      "definitions": "Two predecessor multisets at the same value are combined by multiset addition, which adds the multiplicity of each offset.",
+      "dependencies": "The shared predecessor value gives zero absolute square difference, and the predecessor predicate supplies both availability witnesses.",
+      "hypotheses": "The predecessor value lies in its level’s interval, and the summed multiset must pass the successor capacity check.",
+      "nonvacuity": "Two copies of the normalized zero offset allow its singleton to be used twice at the cutoff to produce a zero entry.",
+      "quantifiers": "At the zero entry, the rule considers every admissible integer predecessor value and every ordered pair of predecessor multisets.",
+      "scope_and_credit": "The zero branch is the fixed Trureturing recurrence, using the square difference operation defined by Hickerson and Kleber.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal factors are allowed and give a second predecessor value of zero. The positive-entry guard keeps this rule separate from the zero construction.",
+      "clause": "positive_entry_divisors",
+      "conclusion": "The multiset sum is added exactly for predecessor members at the two specified indices, subject to the common capacity guard.",
+      "definitions": "The two factors have equal parity, so the half-sum and half-difference are integral predecessor indices in the indicated order.",
+      "dependencies": "Integer remainder modulo two implements the parity condition, and the exact integral halves agree with the displayed arithmetic.",
+      "hypotheses": "Both factors are positive, the smaller is at most the larger, the larger is at most the entry, and their product is the entry.",
+      "nonvacuity": "For the normalized multiset containing zero and one, the base entries at five and six combine at eleven using the factors one and eleven.",
+      "quantifiers": "At a positive entry, the rule ranges over all ordered integer divisor pairs in the stated range and all pairs of predecessor multisets.",
+      "scope_and_credit": "The positive branch comes from the fixed Trureturing divisor table and implements the factorization of the original square difference.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Odd cardinality makes the test false. A singleton is still tested, and the bounded recursion also covers diameter zero.",
+      "clause": "necessary_and_sufficient_criterion",
+      "conclusion": "The Lean biconditional proves necessity and sufficiency of the explicit finite arithmetic test for the original universal minimum property.",
+      "definitions": "The right side combines even cardinality with membership of the entire normalized multiset in the zero entry at the specified final level.",
+      "dependencies": "The fixed declaration HickersonKleber.result supplies the second biconditional, and the bridge identifies the step and table predicates.",
+      "hypotheses": "The only outer premise is nonemptiness. Even cardinality is part of the criterion rather than a restriction on inputs.",
+      "nonvacuity": "A doubled entry passes both checks, whereas the singleton fails the parity check and has a translation whose attainable minimum is nonzero.",
+      "quantifiers": "The equivalence is asserted for each nonempty integer multiset, with all integer shifts quantified inside the left side.",
+      "scope_and_credit": "Hickerson and Kleber posed the classification. Trureturing supplies the finite divisor criterion. The length thirty-six interval is separately asked as Open Problem One.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "852a51618e8cbfee5ad6a255c6872161118652b82ffce2d17fefc4ee17204b1d",
+  "repository": "lean4human/L4H-20261211-225823-EAD5-ClassifyIntegerMultisetsReducibleToZeroUnderTranslation",
+  "reviewer_operation": "site-review-RFwn4pzMu78wrcI3Wy4SQZe-F3WUzm122_pgfMU96y0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original Section Zero defines the square difference move, singleton reductions and the minimum for a nonempty multiset. Section Four, Open Problem Zero, requests a necessary and sufficient condition for that minimum to be zero for every integer translation. The frozen statement retains the full domain, signed shifts, repeated occurrences, minimum and both logical directions. The original paper records congruence restrictions and a reduction-polynomial identity observation. The pinned Trureturing declaration proves the particular finite arithmetic criterion stated in the target, with matching normalization, cutoff, table recurrence and final entry. The paper’s separate length thirty-six question has its own published problem number.",
+  "source_digest": "491addf390930de7e17b9f07fa5c8469890449a140836fd44d00bf5fd895c640",
+  "target_id": "proposition"
+}
