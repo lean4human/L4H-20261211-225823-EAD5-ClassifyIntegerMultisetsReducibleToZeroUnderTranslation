@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-225823-EAD5-ClassifyIntegerMultisetsReducibleToZeroUnderTranslation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Find necessary and sufficient conditions on a nonempty multiset of integers $A=\\{a_1,\\ldots,a_k\\}$ so that\n$$\nr(\\{n+a_1,\\ldots,n+a_k\\})=0\\qquad\\text{for every }n\\in\\mathbb Z.\n$$\n\nProve the following finite arithmetic criterion. For every such $A$, this equality holds for every integer shift if and only if $k$ is even and $B\\in E_H(0)$, where $B$, $H$ and $E_H(0)$ are defined in the assumptions.",
+          "title": "Which Integer Multisets Reduce to Zero Under Every Translation?",
+          "value": "A bounded divisor table decides whether the minimum is zero under every integer translation of any given multiset, including inputs with repeated values and negative entries."
+        },
+        "zh": {
+          "statement": "设 $A=\\{a_1,\\ldots,a_k\\}$ 是一个非空整数多重集。求使下式对每个有符号整数平移量 $n$ 都成立的充要条件。\n$$\nr(\\{n+a_1,\\ldots,n+a_k\\})=0\\qquad(n\\in\\mathbb Z).\n$$\n\n证明以下有限算术判据。对每个这样的 $A$，上式对所有整数平移量都成立，当且仅当 $k$ 为偶数且 $B\\in E_H(0)$。其中 $B$、$H$ 和 $E_H(0)$ 由题设定义。",
+          "title": "哪些整数多重集在每次平移后都能归约为零？",
+          "value": "有界除数表给出有限判定法，用来确定任给的非空整数多重集在所有整数平移下的最小归约值是否均为零，涵盖重复值与负数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dean Hickerson",
+          "Michael Kleber"
+        ],
+        "locator": "Open Problem Zero in Section Four, Translation invariant reductions. Section Zero, Introduction, defines the move and the minimum.",
+        "path": "README.md",
+        "prior_credit": "Hickerson and Kleber posed the universal translation question. They obtained necessary congruence conditions and observed that an identically zero polynomial from the finite family of reductions characterizes universal success. Their introduction attributes the minimum for a given multiset to Richard K. Guy.",
+        "revision": "c50ee043ce34aa0c490e90737aac9cbc091f9363",
+        "sha256": "491addf390930de7e17b9f07fa5c8469890449a140836fd44d00bf5fd895c640"
+      },
+      "state": "preparing",
+      "target_digest": "57b7ec56de2788108fdecb35838a99c5c028e7eb117a275eda523a864606f049"
+    }
+  }
 }
